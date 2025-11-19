@@ -1,16 +1,15 @@
-# This is a sample Python script.
+from bill import Bill
+from bill_repository import MySQLBillRepository
+from bill_formatter import PDFFormatter
+from bill_service import BillService
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+if __name__ == "__main__":
+    bill = Bill(items=["item1", "item2"])
 
+    repo = MySQLBillRepository()
+    formatter = PDFFormatter()
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+    service = BillService(repo, formatter)
 
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+    pdf_result = service.submit(bill)
+    print(pdf_result)
